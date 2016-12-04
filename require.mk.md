@@ -5,12 +5,15 @@ This file defines a require function that behaves much like node.js' require:
   1. If any of these rules resolve to a folder, search for index.mk or the main
 
      field from package.json in the folder if it exists.
+
   2. Relative paths (prefixed with ./ or ../) are searched for relative to the
 
      file that called require.
+
   3. Non-relative paths are searched for in node_modules in the directory of the
 
      file that called require, or node_modules in its ancestors.
+
 
 Most of this functionality is provided by resolve.js and the resolve module on npm.
 
@@ -32,11 +35,13 @@ In ~require-pre, we store the old ~module-file so it can be restored by
     ~module-file := $(shell $(~orig-dir)resolve.js $(1) $(~module-dir))
     endef
 
+
 Restore the old ~module-file after a require.
 
     define ~require-post
     ~module-file := $(~prev-module-file)
     endef
+
 
 Perform the actual include, wrapped in pre and post, and handle errors from
 resolve.js.
@@ -62,6 +67,7 @@ dependency tree.
     $(eval -include $(~module-file))
     $(eval $(~require-post))
     endef
+
 
 Wrap ~require itsef in an eval so it can be used with just call.
 

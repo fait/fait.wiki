@@ -24,6 +24,7 @@ filter out by match
 automatically create a target's folder
 
     make-target-dir = @mkdir -p $(@D)
+
 backwards compat
 
     mkdir = $(make-target-dir)
