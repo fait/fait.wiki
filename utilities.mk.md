@@ -1,53 +1,64 @@
-add a folder to the shell PATH
+Functions to *make* your life easier.
+
+Add a folder to the shell PATH.
+
+```makefile
 define register-bin
 export PATH := $(1):$(PATH)
 endef
+```
 
-add a module's npm bin to the shell PATH
+Add this module's npm bin to the shell PATH.
 
 ```makefile
 define register-npm-bin
 $(eval $(call register-bin, $(~module-dir)node_modules/.bin))
 endef
+```
 
-filter by match
+Filter by match
 
 ```makefile
 define filter-match
 $(foreach v,$(2),$(if $(findstring $(1),$(v)),$(v),))
 endef
+```
 
-filter out by match
+Filter out by match
 
 ```makefile
 define filter-out-match
 $(foreach v,$(2),$(if $(findstring $(1),$(v)),,$(v)))
 endef
+```
 
-automatically create a target's folder
+Automatically create a target's folder
 
 ```makefile
 make-target-dir = @mkdir -p $(@D)
 ```
- backwards compat
+
+Backwards compatibility for 1.2
 
 ```makefile
 mkdir = $(make-target-dir)
+```
 
-get variables that weren't defined at the start of the make session
+Get variables that weren't defined at the start of the make session
 
 ```makefile
 user-defined-variables = $(filter-out $(~built-in-variables), $(.VARIABLES))
+```
 
-export given variables
+Export given variables
 
 ```makefile
 define export-variables
 $(eval export ~dummy $(1))
 endef
+```
 
-
-provide installed version of current module
+Provide installed version of current module
 
 ```makefile
 module-version = $(shell awk -v FS=\" '/"version": ".+"/ { print $$4 }' $(~module-dir)package.json)
