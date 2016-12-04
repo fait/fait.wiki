@@ -1,5 +1,3 @@
-index.mk
-===
 The main entry point for fait. This file should only contain:
 
 1. Variables that need to be in the entry point so we can set up folder detection
