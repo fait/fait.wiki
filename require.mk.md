@@ -1,11 +1,16 @@
+    
+
 This file defines a require function that behaves much like node.js' require:
 
-1. If any of these rules resolve to a folder, search for index.mk or the main
-field from package.json in the folder if it exists.
-2. Relative paths (prefixed with ./ or ../) are searched for relative to the
-file that called require.
-3. Non-relative paths are searched for in node_modules in the directory of the
-file that called require, or node_modules in its ancestors.
+  1. If any of these rules resolve to a folder, search for index.mk or the main
+
+     field from package.json in the folder if it exists.
+  2. Relative paths (prefixed with ./ or ../) are searched for relative to the
+
+     file that called require.
+  3. Non-relative paths are searched for in node_modules in the directory of the
+
+     file that called require, or node_modules in its ancestors.
 
 Most of this functionality is provided by resolve.js and the resolve module on npm.
 
@@ -21,12 +26,14 @@ value after the require.
 
 In ~require-pre, we store the old ~module-file so it can be restored by
 ~require-post, and we shell out to resolve.js to perform the actual module search.
+
     define ~require-pre
     ~prev-module-file := $(~module-file)
     ~module-file := $(shell $(~orig-dir)resolve.js $(1) $(~module-dir))
     endef
 
 Restore the old ~module-file after a require.
+
     define ~require-post
     ~module-file := $(~prev-module-file)
     endef
@@ -46,14 +53,16 @@ resolve.js returns the likely path anyway instead of erroring. The nonexistent
 include file is then made by the target in rules.mk, which installs the probable
 module name from npm. This allows first use of fait without installing the entire
 dependency tree.
+
     define ~require
     $(eval $(~require-pre))
-
+    
     $(if $(findstring ✘, $(~module-file)), $(eval $(error $(~module-file))),)
-
+    
     $(eval -include $(~module-file))
     $(eval $(~require-post))
     endef
 
 Wrap ~require itsef in an eval so it can be used with just call.
+
     require = $(eval $(call ~require, $(1)))

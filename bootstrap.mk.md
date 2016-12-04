@@ -1,3 +1,10 @@
+╭─╮   ⡀
+┼╴╭─╮ ┐ ┼╴
+│ ╭─┤ │ │
+┴ ╰─╰ ┴ ╰╯
+╺══════════╸
+
+install missing modules
 
     node_modules/%/index.mk: package.json ; npm install $*
 
@@ -9,3 +16,5 @@ load fait
 
 over to you
 
+    
+    
