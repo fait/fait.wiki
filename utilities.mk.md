@@ -1,6 +1,6 @@
 Functions to *make* your life easier.
 
-Add a folder to the shell PATH.
+Add a folder to the shell `PATH`.
 
 ```makefile
 define register-bin
@@ -8,7 +8,7 @@ export PATH := $(1):$(PATH)
 endef
 ```
 
-Add this module's npm bin to the shell PATH.
+Add this module's npm bin to the shell `PATH`.
 
 ```makefile
 define register-npm-bin

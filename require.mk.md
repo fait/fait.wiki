@@ -19,8 +19,8 @@ relative requires in the module itself. So we need to wrap require in functions
 that set a variable to the required file and restore that variable to the previous
 value after the require.
 
-In ~require-pre, we store the old ~module-file so it can be restored by
-~require-post, and we shell out to resolve.js to perform the actual module search.
+In `~require-pre`, we store the old `~module-file` so it can be restored by
+`~require-post`, and we shell out to resolve.js to perform the actual module search.
 
 ```makefile
 define ~require-pre
@@ -64,7 +64,7 @@ $(eval $(~require-post))
 endef
 ```
 
-Wrap ~require itsef in an eval so it can be used with just call.
+Wrap `~require` itsef in an eval so it can be used with just call.
 
 ```makefile
 require = $(eval $(call ~require, $(1)))
